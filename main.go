@@ -151,15 +151,6 @@ func main() {
 		})
 	})
 
-	// POST /orders - создать заказ
-	router.POST("/orders", func(c *gin.Context) {
-		var order Order
-		c.BindJSON(&order)
-
-		order.ID = 3
-		c.JSON(201, order)
-	})
-
 	// GET /orders/:id/status - получить статус заказа
 	router.GET("/orders/:id/status", func(c *gin.Context) {
 		c.JSON(200, gin.H{
